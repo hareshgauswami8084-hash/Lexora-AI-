@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10182d">
+<title>LEXORA AI - Legal Intelligence</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10182d;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px;background:#182541;border-bottom:1px solid #34415d}
+.logo{font-size:27px;font-weight:bold;color:#72c7ff}
+.sub{color:#aab8d0;font-size:13px;margin-top:6px}
+main{padding:18px;max-width:750px;margin:auto}
+select,input,button,textarea{font:inherit;border-radius:10px;padding:13px;border:1px solid #455574}
+select,input,textarea{background:#1b2945;color:white;width:100%}
+button{background:#247cce;color:white;border:0;font-weight:bold;cursor:pointer}
+h2{font-size:21px}
+.card{background:#1b2945;padding:17px;border:1px solid #344766;border-radius:15px;margin:16px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{background:#263957;padding:15px;border-radius:12px;text-align:center}
+.item span{display:block;font-size:24px;margin-bottom:8px}
+.muted{color:#aab8d0;font-size:13px;line-height:1.6}
+textarea{min-height:100px;resize:vertical;margin:10px 0}
+.row{display:flex;gap:8px}
+.row button{min-width:85px}
+#answer{white-space:pre-wrap;line-height:1.6;color:#dcecff}
+footer{text-align:center;padding:25px;color:#91a1bd;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">⚖ LEXORA AI</div>
+<div class="sub">Your Indian Legal Research Assistant</div>
+</header>
+
+<main>
+<div class="card">
+<label id="langLabel">Choose Language / ભાષા પસંદ કરો</label>
+<select id="language" onchange="changeLanguage()">
+<option value="gu">ગુજરાતી</option>
+<option value="hi">हिन्दी</option>
+<option value="en">English</option>
+</select>
+</div>
+
+<h2 id="welcome">નમસ્તે! LEXORA AI માં આપનું સ્વાગત છે.</h2>
+<p class="muted" id="intro">ભારતીય કાયદા, ચુકાદા અને કાનૂની અભ્યાસ માટેનું તમારું ડિજિટલ પ્લેટફોર્મ.</p>
+
+<div class="grid">
+<div class="item"><span>⚖️</span><b id="case">Case Law Search</b></div>
+<div class="item"><span>📚</span><b id="law">Indian Laws</b></div>
+<div class="item"><span>🎓</span><b id="study">LLB / LLM Study</b></div>
+<div class="item"><span>📰</span><b id="news">Legal Updates</b></div>
+</div>
+
+<div class="card">
+<h2 id="searchTitle">🔎 કાનૂની શોધ</h2>
+<input id="search" placeholder="કાયદો, કલમ અથવા કેસનું નામ લખો">
+<button style="width:100%;margin-top:10px" onclick="searchLaw()" id="searchBtn">Search</button>
+</div>
+
+<div class="card">
+<h2 id="aiTitle">🤖 LEXORA AI Assistant</h2>
+<p class="muted" id="aiIntro">તમારો કાનૂની પ્રશ્ન અહીં લખો.</p>
+<textarea id="question" placeholder="તમારો પ્રશ્ન લખો..."></textarea>
+<button style="width:100%" onclick="askAI()" id="askBtn">Ask LEXORA AI</button>
+<p id="answer"></p>
+</div>
+
+<div class="card">
+<h2 id="features">અમારી સુવિધાઓ</h2>
+<p class="muted" id="featureText">
+• Supreme Court અને High Court Research<br>
+• ભારતીય કાયદા અને કલમો<br>
+• Case Comparison<br>
+• Gujarati, Hindi અને English<br>
+• કાનૂની અભ્યાસ અને નોટ્સ<br>
+• નિયમિત Legal Updates
+</p>
+</div>
+</main>
+
+<footer>LEXORA AI © 2026<br>Legal Research & Learning Platform</footer>
+
+<script>
+const translations={
+gu:{
+welcome:"નમસ્તે! LEXORA AI માં આપનું સ્વાગત છે.",
+intro:"ભારતીય કાયદા, ચુકાદા અને કાનૂની અભ્યાસ માટેનું તમારું ડિજિટલ પ્લેટફોર્મ.",
+case:"કેસનો અભ્યાસ",law:"ભારતીય કાયદા",study:"LLB / LLM અભ્યાસ",news:"કાનૂની સમાચાર",
+searchTitle:"🔎 કાનૂની શોધ",searchBtn:"શોધો",
+aiTitle:"🤖 LEXORA AI સહાયક",aiIntro:"તમારો કાનૂની પ્રશ્ન અહીં લખો.",
+askBtn:"LEXORA AI ને પૂછો",features:"અમારી સુવિધાઓ",
+featureText:"• સુપ્રીમ કોર્ટ અને હાઇકોર્ટ રિસર્ચ<br>• ભારતીય કાયદા અને કલમો<br>• કેસની સરખામણી<br>• ગુજરાતી, હિન્દી અને અંગ્રેજી<br>• કાનૂની અભ્યાસ અને નોટ્સ<br>• કાનૂની અપડેટ્સ"
+},
+hi:{
+welcome:"नमस्ते! LEXORA AI में आपका स्वागत है।",
+intro:"भारतीय कानून, फैसलों और कानूनी अध्ययन का डिजिटल प्लेटफॉर्म।",
+case:"केस खोज",law:"भारतीय कानून",study:"LLB / LLM अध्ययन",news:"कानूनी समाचार",
+searchTitle:"🔎 कानूनी खोज",searchBtn:"खोजें",
+aiTitle:"🤖 LEXORA AI सहायक",aiIntro:"अपना कानूनी सवाल यहाँ लिखें।",
+askBtn:"LEXORA AI से पूछें",features:"हमारी सुविधाएँ",
+featureText:"• सुप्रीम कोर्ट और हाई कोर्ट रिसर्च<br>• भारतीय कानून और धाराएँ<br>• केस तुलना<br>• गुजराती, हिंदी और अंग्रेजी<br>• कानूनी अध्ययन और नोट्स<br>• कानूनी अपडेट"
+},
+en:{
+welcome:"Welcome to LEXORA AI!",
+intro:"Your digital platform for Indian law, judgments and legal learning.",
+case:"Case Law Search",law:"Indian Laws",study:"LLB / LLM Study",news:"Legal Updates",
+searchTitle:"🔎 Legal Search",searchBtn:"Search",
+aiTitle:"🤖 LEXORA AI Assistant",aiIntro:"Write your legal question here.",
+askBtn:"Ask LEXORA AI",features:"Our Features",
+featureText:"• Supreme Court and High Court Research<br>• Indian laws and sections<br>• Case comparison<br>• Gujarati, Hindi and English<br>• Legal study and notes<br>• Legal updates"
+}
+};
+
+function changeLanguage(){
+const t=translations[document.getElementById("language").value];
+for(const id of ["welcome","intro","case","law","study","news","searchTitle","searchBtn","aiTitle","aiIntro","askBtn","features","featureText"]){
+document.getElementById(id).innerHTML=t[id];
+}
+}
+
+function searchLaw(){
+const q=document.getElementById("search").value.trim();
+if(!q){alert("Please enter a case name or law.");return;}
+document.getElementById("answer").textContent=
+"Search requested: "+q+
+"\n\nVerified legal database connection will be added in the next development stage.";
+}
+
+function askAI(){
+const q=document.getElementById("question").value.trim();
+if(!q){alert("Please enter your question.");return;}
+document.getElementById("answer").textContent=
+"Your question: "+q+
+"\n\nLEXORA AI connection is not active
